@@ -38,7 +38,12 @@ const MainPage: React.FC = () => {
     (total, mission) =>
       total + mission.missions.filter((task) => task.completed).length,
     0
-  );
+  ) + (gameState.startMissionCompleted ? 1 : 0);
+
+  const totalStars = gameState.missions.reduce(
+    (total, mission) => total + mission.missions.length,
+    0
+  ) + 1; // 시작 미션 별 1개 포함
 
   return (
     <div className="main-page">
@@ -71,7 +76,7 @@ const MainPage: React.FC = () => {
 
           <div className="stars-count">
             <FaStar className="star-icon" />
-            <span>{completedStars}/{gameState.missions.reduce((total, m) => total + m.missions.length, 0)}</span>
+            <span>{completedStars}/{totalStars}</span>
           </div>
         </motion.div>
 

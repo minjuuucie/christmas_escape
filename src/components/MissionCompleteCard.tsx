@@ -84,7 +84,7 @@ const MissionCompleteCard: React.FC = () => {
           <div className="stars-summary">
             <span className="stars-label">획득한 별</span>
             <span className="stars-value">
-              ⭐ {gameState.stars}/{gameState.missions.reduce((total, m) => total + m.missions.length, 0)}
+              ⭐ {gameState.stars}/{gameState.missions.reduce((total, m) => total + m.missions.length, 0) + 1}
             </span>
           </div>
         </div>
