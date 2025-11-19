@@ -36,6 +36,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       stars: 0,
       missions: missionsData,
       startMissionOpened: false,
+      startMissionCompleted: false,
       allMissionsCompleted: false,
       teamName: '',
       teamImage: null,
@@ -78,6 +79,16 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const completeMission = (roomId: number, missionId: number) => {
     setGameState(prev => {
+      // 시작 미션(id: 0) 완료 처리
+      if (roomId === 0) {
+        const newStars = prev.stars + 1;
+        return {
+          ...prev,
+          startMissionCompleted: true,
+          stars: newStars,
+        };
+      }
+
       const updatedMissions = prev.missions.map(mission => {
         if (mission.id === roomId) {
           const updatedTasks = mission.missions.map(task => {

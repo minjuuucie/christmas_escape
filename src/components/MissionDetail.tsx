@@ -27,17 +27,17 @@ const MissionDetail: React.FC = () => {
         id: 0,
         roomName: '시작',
         location: '남선교회',
-        verse: '집에 들어가 아기와 그의 어머니 마리아가 함께 있는 것을 보고 엎드려 아기께 경배하고, 보배합을 열어 황금과 유향과 몰약을 예물로 드리니라',
-        verseReference: '마태복음 2:11',
+        verse: '우리가 동방에서 그의 별을 보고 그에게 경배하러 왔노라',
+        verseReference: '마태복음 2:2',
         missions: [
           {
             id: 1,
-            description: '팀명 입력받기, 팀 그림 업로드 받기',
-            type: 'input' as const,
-            completed: gameState.teamName !== '' && gameState.teamImage !== null,
+            description: '',
+            type: 'button' as const,
+            completed: gameState.startMissionCompleted || false,
             subMissions: undefined,
-          } as MissionTask,
-        ],
+          },
+        ] as MissionTask[],
       }
     : gameState.missions.find((m) => m.id === missionId);
 
@@ -117,8 +117,16 @@ const MissionDetail: React.FC = () => {
     completeMission(mission.id, missionTaskId);
   };
 
+  const handleStartMissionComplete = () => {
+    // 시작 미션 완료 처리 - 별 하나 획득
+    if (id === 'start' && !mission.missions[0].completed) {
+      completeMission(0, 1);
+    }
+  };
+
   const completedCount = mission.missions.filter((task) => task.completed).length;
   const totalCount = mission.missions.length;
+  const allMissionsCompleted = completedCount === totalCount && totalCount > 0;
 
   return (
     <div className="mission-detail-page">
@@ -152,6 +160,22 @@ const MissionDetail: React.FC = () => {
           <p className="verse-text">"{mission.verse}"</p>
           <p className="verse-reference">{mission.verseReference}</p>
         </motion.div>
+
+        {id === 'start' && (
+          <motion.div
+            className="mission-description"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+          >
+            <h2 className="description-title">예수님 생일파티 가는 길! 미션 시작!</h2>
+            <p className="description-text">
+              여러분들은 예수님 생일파티에 초대받은 순례단입니다.<br />
+              각 방에서 미션을 클리어하고 별을 모아 생일파티에 도착하세요.<br />
+              등록과 예물 제출을 마쳤다면 아래 버튼을 누르고 여행을 시작하세요.
+            </p>
+          </motion.div>
+        )}
 
         <motion.div
           className="mission-progress-bar"
@@ -269,7 +293,20 @@ const MissionDetail: React.FC = () => {
               
               {!task.completed && !task.subMissions && (
                 <div className="task-actions">
-                  {task.type === 'input' && id === 'start' && (
+                  {task.type === 'button' && id === 'start' && (
+                    <div className="start-mission-button-container">
+                      <motion.button
+                        onClick={handleStartMissionComplete}
+                        className="start-mission-complete-button"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        선물 제출 완료!
+                      </motion.button>
+                    </div>
+                  )}
+                  
+                  {task.type === 'input' && id !== 'start' && (
                     <div className="input-task">
                       <input
                         type="text"
@@ -399,6 +436,28 @@ const MissionDetail: React.FC = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* 모든 미션 완료 시 클리어 버튼 표시 */}
+        {allMissionsCompleted && (
+          <motion.div
+            className="room-clear-button-container"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+          >
+            <motion.button
+              onClick={handleBack}
+              className={`room-clear-button ${allMissionsCompleted ? 'active' : ''}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {id === 'start' ? '여행 준비 완료! 출발~' : `${mission.roomName} 클리어! 다음 방으로 이동하기`}
+            </motion.button>
+          </motion.div>
+        )}
       </div>
 
       {showCamera && (
