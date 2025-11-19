@@ -1,0 +1,1700 @@
+.App {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 메인 페이지 */
+.main-page {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 100px;
+}
+
+.title-section {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-top: 20px;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.5);
+  margin-bottom: 10px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.5);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 215, 0, 0.8);
+  }
+}
+
+.sub-title {
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.info-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(26, 31, 58, 0.8);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.timer-label {
+  font-size: 0.9rem;
+  color: #ffd700;
+  margin-bottom: 5px;
+}
+
+.timer-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+}
+
+.stars-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(26, 31, 58, 0.8);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  font-size: 1.2rem;
+  font-weight: bold;
+  width: fit-content;
+  min-width: 200px;
+  margin: 0 auto;
+}
+
+.star-icon {
+  color: #ffd700;
+  font-size: 1.5rem;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.start-mission-card {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 15px 25px;
+  margin: 0 auto 30px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+  transition: all 0.3s ease;
+  text-align: center;
+  width: fit-content;
+  min-width: 200px;
+}
+
+.start-mission-card:hover {
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
+  border-color: #ffed4e;
+}
+
+.start-mission-card h3 {
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin-bottom: 2.5px;
+}
+
+.start-mission-card p {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.mission-item {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 2px solid #4a5568;
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.mission-item:hover::before {
+  left: 100%;
+}
+
+.mission-item:hover {
+  border-color: #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+.mission-item.completed {
+  border-color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.mission-sign {
+  background: #ffd700;
+  color: #0a0e27;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mission-door {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  margin: 20px 0;
+}
+
+.door {
+  width: 100px;
+  height: 120px;
+  background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+  border: 4px solid #654321;
+  border-radius: 5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.door.closed::before {
+  content: '🚪';
+  font-size: 3rem;
+}
+
+.door.open {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  border-color: #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+}
+
+.check-mark {
+  font-size: 3rem;
+  color: #10b981;
+  font-weight: bold;
+}
+
+.mission-location {
+  text-align: center;
+  color: #cbd5e0;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.mission-progress {
+  text-align: center;
+  margin-top: 10px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.complete-card-trigger {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 30px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+  margin-top: 30px;
+  transition: all 0.3s ease;
+}
+
+.complete-card-trigger.inactive {
+  background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(42, 47, 74, 0.6) 100%);
+  border-color: #4a5568;
+  box-shadow: 0 0 20px rgba(74, 85, 104, 0.3);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.complete-card-trigger.inactive h3,
+.complete-card-trigger.inactive p {
+  color: #9ca3af;
+}
+
+.complete-card-trigger h3 {
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.complete-card-trigger p {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.inquiry-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, #fee500 0%, #ffd700 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.inquiry-button:hover {
+  box-shadow: 0 6px 30px rgba(255, 215, 0, 0.8);
+  transform: translateY(-2px);
+}
+
+/* 미션 상세 페이지 */
+.mission-detail-page {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.mission-detail-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.mission-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.mission-room-name {
+  font-size: 2.5rem;
+  color: #ffd700;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.mission-location {
+  color: #cbd5e0;
+  font-size: 1.1rem;
+}
+
+.mission-verse {
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid #ffd700;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.verse-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #fff;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.verse-reference {
+  color: #ffd700;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.mission-progress-bar {
+  margin-bottom: 30px;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ffd700;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffd700 0%, #ffed4e 100%);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.missions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mission-task {
+  background: rgba(26, 31, 58, 0.95);
+  border: 2px solid #4a5568;
+  border-radius: 15px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.mission-task.completed {
+  border-color: #4a5568;
+  background: rgba(26, 31, 58, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.task-header h3 {
+  color: #ffd700;
+  font-size: 1.3rem;
+  flex: 1;
+}
+
+.check-icon {
+  color: #10b981;
+  font-size: 1.5rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(26, 31, 58, 0.9);
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.task-description {
+  color: #cbd5e0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.task-actions {
+  margin-top: 15px;
+}
+
+.sub-missions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.sub-mission {
+  background: rgba(42, 47, 74, 0.95);
+  border: 2px solid #4a5568;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.sub-mission.completed {
+  border-color: #4a5568;
+  background: rgba(42, 47, 74, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.sub-mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.sub-mission-label {
+  color: #ffd700;
+  font-size: 1rem;
+  font-weight: bold;
+  flex: 1;
+}
+
+.sub-mission .check-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(42, 47, 74, 0.9);
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.sub-mission-description {
+  color: #cbd5e0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.sub-mission-actions {
+  margin-top: 10px;
+}
+
+.team-name-input,
+.password-input,
+.puzzle-input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  background: rgba(26, 31, 58, 0.9);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.team-name-input:focus,
+.password-input:focus,
+.puzzle-input:focus {
+  outline: none;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.file-input-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.file-upload-button {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px dashed #ffd700;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(26, 31, 58, 0.9) 0%, rgba(42, 47, 74, 0.9) 100%);
+  color: #ffd700;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.file-upload-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.file-upload-button:hover::before {
+  left: 100%;
+}
+
+.file-upload-button:hover {
+  border-color: #ffed4e;
+  background: linear-gradient(135deg, rgba(26, 31, 58, 1) 0%, rgba(42, 47, 74, 1) 100%);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.file-upload-button:active {
+  transform: translateY(0);
+}
+
+.file-upload-button svg {
+  font-size: 1.3rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.file-upload-button.camera-button {
+  border-color: #cbd5e0;
+  color: #cbd5e0;
+  background: linear-gradient(135deg, rgba(26, 31, 58, 0.9) 0%, rgba(42, 47, 74, 0.9) 100%);
+}
+
+.file-upload-button.camera-button:hover {
+  border-color: #cbd5e0;
+  color: #cbd5e0;
+  background: linear-gradient(135deg, rgba(26, 31, 58, 1) 0%, rgba(42, 47, 74, 1) 100%);
+  box-shadow: 0 0 25px rgba(203, 213, 224, 0.3);
+}
+
+.file-upload-button.camera-button::before {
+  background: linear-gradient(90deg, transparent, rgba(203, 213, 224, 0.1), transparent);
+}
+
+.file-name-display {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #10b981;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submit-button,
+.game-button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-button:hover:not(:disabled),
+.game-button:hover {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-hint,
+.qr-hint {
+  color: #cbd5e0;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* 미션 클리어 카드 */
+.complete-card-page {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.complete-card {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 4px solid #ffd700;
+  border-radius: 30px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.celebration-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.card-header h1 {
+  font-size: 2rem;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(26, 31, 58, 0.5);
+  border-radius: 10px;
+  border: 1px solid #4a5568;
+}
+
+.info-label {
+  color: #cbd5e0;
+  font-size: 1.1rem;
+}
+
+.info-value {
+  color: #ffd700;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.code-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code {
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 5px;
+}
+
+.copy-button {
+  background: rgba(255, 215, 0, 0.2);
+  border: 1px solid #ffd700;
+  border-radius: 5px;
+  padding: 8px 12px;
+  color: #ffd700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copy-button:hover {
+  background: rgba(255, 215, 0, 0.4);
+}
+
+.stars-summary {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+}
+
+.stars-label {
+  display: block;
+  color: #cbd5e0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.stars-value {
+  font-size: 2rem;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.card-footer {
+  margin-top: 30px;
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+}
+
+.card-footer p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* 예물 찾기 게임 */
+.gift-game-page {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.game-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.game-header h2 {
+  font-size: 2rem;
+  color: #ffd700;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.target-gift {
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid #ffd700;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.target-name {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.progress-info {
+  color: #cbd5e0;
+  font-size: 1rem;
+}
+
+.game-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.game-cell {
+  aspect-ratio: 1;
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid #4a5568;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-cell:hover {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.game-cell.correct {
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.game-cell.wrong {
+  border-color: #4a5568;
+}
+
+.game-cell.found {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: #10b981;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.8);
+  animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.gift-icon {
+  font-size: 2rem;
+}
+
+/* QR 미션 페이지 */
+.qr-mission-page {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-mission-content {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.qr-success {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 3px solid #10b981;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+}
+
+.success-icon {
+  font-size: 5rem;
+  color: #10b981;
+  margin-bottom: 20px;
+}
+
+.qr-success h2 {
+  font-size: 2rem;
+  color: #ffd700;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.qr-success p {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.redirect-message {
+  color: #cbd5e0;
+  font-size: 1rem;
+  margin-top: 20px;
+}
+
+.qr-loading {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 215, 0, 0.3);
+  border-top: 4px solid #ffd700;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.qr-loading p {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+/* 카메라 캡처 페이지 */
+.camera-capture-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 14, 39, 0.95);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-capture-content {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1001;
+}
+
+.camera-close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1002;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.camera-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+}
+
+.camera-video {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 15px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.camera-capture-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid #ffd700;
+  background: rgba(26, 31, 58, 0.9);
+  color: #ffd700;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.camera-capture-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+}
+
+.camera-capture-button:active {
+  transform: scale(0.95);
+}
+
+.camera-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.camera-preview img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 15px;
+  border: 3px solid #10b981;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+}
+
+.camera-actions {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.camera-action-button {
+  flex: 1;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.camera-action-button.retake {
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #cbd5e0;
+  color: #cbd5e0;
+}
+
+.camera-action-button.retake:hover {
+  background: rgba(26, 31, 58, 1);
+  box-shadow: 0 0 20px rgba(203, 213, 224, 0.3);
+}
+
+.camera-action-button.confirm {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 2px solid #10b981;
+  color: #fff;
+}
+
+.camera-action-button.confirm:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  transform: translateY(-2px);
+}
+
+.camera-error {
+  text-align: center;
+  padding: 40px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ef4444;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.camera-error p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #ef4444;
+}
+
+.retry-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* QR 스캐너 페이지 */
+.qr-scanner-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 14, 39, 0.95);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-scanner-content {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1001;
+  padding: 20px;
+}
+
+.qr-scanner-close-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1002;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.qr-scanner-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ffd700;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.qr-scanner-view h3 {
+  color: #ffd700;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.qr-reader {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.qr-scanner-hint {
+  color: #cbd5e0;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.qr-scanner-success {
+  text-align: center;
+  padding: 40px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 3px solid #10b981;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+}
+
+.qr-scanner-success svg {
+  font-size: 4rem;
+  color: #10b981;
+  margin-bottom: 20px;
+}
+
+.qr-scanner-success h3 {
+  color: #ffd700;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.qr-scanner-success p {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.qr-scanner-error {
+  text-align: center;
+  padding: 40px;
+  background: rgba(26, 31, 58, 0.9);
+  border: 2px solid #ef4444;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.qr-scanner-error p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #ef4444;
+}
+
+.game-complete {
+  text-align: center;
+  padding: 30px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 3px solid #10b981;
+  border-radius: 20px;
+  margin-top: 30px;
+}
+
+.game-complete svg {
+  font-size: 4rem;
+  color: #10b981;
+  margin-bottom: 15px;
+}
+
+.game-complete h3 {
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .main-page {
+    padding: 15px;
+  }
+
+  .main-content {
+    padding-bottom: 80px;
+  }
+
+  .title-section {
+    margin-bottom: 25px;
+    padding-top: 10px;
+  }
+
+  .main-title {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .sub-title {
+    font-size: 1rem;
+  }
+
+  .info-section {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+  }
+
+  .timer {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    padding: 12px 20px;
+  }
+
+  .stars-count {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    padding: 12px 20px;
+    margin: 0 auto;
+    font-size: 1rem;
+  }
+
+  .start-mission-card {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .timer-value {
+    font-size: 1.2rem;
+  }
+
+  .star-icon {
+    font-size: 1.2rem;
+  }
+
+  .start-mission-card {
+    padding: 12px 15px;
+    margin-bottom: 25px;
+  }
+
+  .start-mission-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+
+  .start-mission-card p {
+    font-size: 0.9rem;
+  }
+
+  .missions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .mission-item {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .mission-sign {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .mission-door {
+    height: 100px;
+    margin: 15px 0;
+  }
+
+  .door {
+    width: 80px;
+    height: 100px;
+  }
+
+  .door.closed::before {
+    font-size: 2.5rem;
+  }
+
+  .check-mark {
+    font-size: 2.5rem;
+  }
+
+  .mission-location {
+    font-size: 0.8rem;
+    margin-top: 8px;
+  }
+
+  .mission-progress {
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+
+  .complete-card-trigger {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .complete-card-trigger h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .complete-card-trigger p {
+    font-size: 1rem;
+  }
+
+  .inquiry-button {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .inquiry-button span {
+    display: none;
+  }
+
+  /* 미션 상세 페이지 모바일 */
+  .mission-detail-page {
+    padding: 15px;
+  }
+
+  .back-button {
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+
+  .mission-detail-content {
+    padding-top: 70px;
+  }
+
+  .mission-room-name {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  .mission-location {
+    font-size: 0.95rem;
+  }
+
+  .mission-verse {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .verse-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .verse-reference {
+    font-size: 0.9rem;
+  }
+
+  .mission-task {
+    padding: 20px;
+  }
+
+  .task-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .task-description {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+
+  .team-name-input,
+  .password-input,
+  .puzzle-input {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .file-upload-button {
+    padding: 15px 18px;
+    font-size: 1rem;
+    gap: 10px;
+  }
+
+  .file-upload-button svg {
+    font-size: 1.1rem;
+  }
+
+  .file-name-display {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .submit-button,
+  .game-button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  /* 게임 페이지 모바일 */
+  .game-content {
+    padding-top: 70px;
+  }
+
+  .game-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .target-gift {
+    padding: 12px;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .target-name {
+    font-size: 1.2rem;
+  }
+
+  .progress-info {
+    font-size: 0.85rem;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(8, 1fr) !important;
+    gap: 8px;
+  }
+
+  .game-cell {
+    border-radius: 8px;
+  }
+
+  .gift-icon {
+    font-size: 1.5rem;
+  }
+
+  /* QR 미션 페이지 모바일 */
+  .qr-mission-page {
+    padding: 15px;
+  }
+
+  .qr-success,
+  .qr-loading {
+    padding: 30px 20px;
+  }
+
+  .success-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+  }
+
+  .qr-success h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .qr-success p {
+    font-size: 1rem;
+  }
+
+  .redirect-message {
+    font-size: 0.9rem;
+  }
+
+  /* 클리어 카드 모바일 */
+  .complete-card-page {
+    padding: 15px;
+  }
+
+  .complete-card {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+
+  .celebration-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+  }
+
+  .card-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .info-item {
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .info-label {
+    font-size: 1rem;
+  }
+
+  .info-value {
+    font-size: 1.1rem;
+  }
+
+  .code {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+  }
+
+  .stars-summary {
+    padding: 15px;
+  }
+
+  .stars-label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .stars-value {
+    font-size: 1.5rem;
+  }
+
+  .card-footer {
+    margin-top: 20px;
+    padding: 15px;
+  }
+
+  .card-footer p {
+    font-size: 1rem;
+  }
+}
+
+/* 작은 모바일 화면 (480px 이하) */
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 1.3rem;
+  }
+
+  .sub-title {
+    font-size: 0.9rem;
+  }
+
+  .missions-grid {
+    gap: 10px;
+  }
+
+  .mission-item {
+    padding: 12px;
+  }
+
+  .mission-door {
+    height: 80px;
+    margin: 12px 0;
+  }
+
+  .door {
+    width: 70px;
+    height: 80px;
+  }
+
+  .door.closed::before {
+    font-size: 2rem;
+  }
+
+  .check-mark {
+    font-size: 2rem;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px;
+  }
+}
