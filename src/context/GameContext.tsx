@@ -28,7 +28,42 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [gameState, setGameState] = useState<GameState>(() => {
     const saved = localStorage.getItem('gameState');
     if (saved) {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      // missionsData의 구조를 우선시하여 미션 데이터 업데이트
+      // 완료 상태는 localStorage에서 유지
+      const updatedMissions = missionsData.map(newMission => {
+        const savedMission = parsed.missions?.find((m: any) => m.id === newMission.id);
+        if (savedMission) {
+          // 새로운 미션 구조로 업데이트하되, 완료 상태는 유지
+          return {
+            ...newMission,
+            missions: newMission.missions.map(newTask => {
+              const savedTask = savedMission.missions?.find((t: any) => t.id === newTask.id);
+              if (savedTask) {
+                // 서브미션이 있는 경우
+                if (newTask.subMissions && savedTask.subMissions) {
+                  return {
+                    ...newTask,
+                    completed: savedTask.completed,
+                    subMissions: newTask.subMissions.map(newSub => {
+                      const savedSub = savedTask.subMissions.find((s: any) => s.id === newSub.id);
+                      return savedSub ? { ...newSub, completed: savedSub.completed } : newSub;
+                    }),
+                  };
+                }
+                return { ...newTask, completed: savedTask.completed };
+              }
+              return newTask;
+            }),
+          };
+        }
+        return newMission;
+      });
+      
+      return {
+        ...parsed,
+        missions: updatedMissions,
+      };
     }
     return {
       startTime: null,

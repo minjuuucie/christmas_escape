@@ -1,12 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaArrowLeft, FaStar, FaCheckCircle, FaCamera, FaImage } from 'react-icons/fa';
 import { useGame } from '../context/GameContext';
 import { MissionTask, SubMission } from '../types';
 import SnowFlakes from './SnowFlakes';
 import CameraCapture from './CameraCapture';
 import QRScanner from './QRScanner';
+import CardBoard from './CardBoard';
+import KeypadInput from './KeypadInput';
 
 const MissionDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -19,6 +21,11 @@ const MissionDetail: React.FC = () => {
   const [showCamera, setShowCamera] = useState(false);
   const [showQRScanner, setShowQRScanner] = useState(false);
   const [currentTaskId, setCurrentTaskId] = useState<number | null>(null);
+  const [showCardBoard, setShowCardBoard] = useState(false);
+  const [cardBoardTaskId, setCardBoardTaskId] = useState<number | null>(null);
+  const [cardBoardSubMissionId, setCardBoardSubMissionId] = useState<number | null>(null);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  const [successDialogTaskId, setSuccessDialogTaskId] = useState<number | null>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
 
   const missionId = id === 'start' ? 0 : parseInt(id || '0');
@@ -32,8 +39,8 @@ const MissionDetail: React.FC = () => {
         missions: [
           {
             id: 1,
-            description: '',
-            type: 'button' as const,
+            description: '팀명을 정하여 입력해주세요!',
+            type: 'input' as const,
             completed: gameState.startMissionCompleted || false,
             subMissions: undefined,
           },
@@ -52,8 +59,10 @@ const MissionDetail: React.FC = () => {
   const handleTeamNameSubmit = () => {
     if (teamName.trim()) {
       setTeamNameContext(teamName);
-      // 탄생의 방(roomId === 1)의 미션1 서브미션1 완료
-      if (mission.id === 1) {
+      // 시작 미션 완료 처리 - 별 하나 획득
+      if (id === 'start') {
+        completeMission(0, 1);
+      } else if (mission.id === 1) {
         completeSubMission(mission.id, 1, 1);
       } else {
         completeMission(mission.id, 1);
@@ -88,9 +97,18 @@ const MissionDetail: React.FC = () => {
     if (currentTaskId !== null) {
       setUploadFileName('촬영된 이미지');
       // 이미지 인식 로직 (실제 구현 필요)
-      handleMissionComplete(currentTaskId);
+      setSuccessDialogTaskId(currentTaskId);
+      setShowSuccessDialog(true);
       setShowCamera(false);
       setCurrentTaskId(null);
+    }
+  };
+
+  const handleSuccessDialogConfirm = () => {
+    if (successDialogTaskId !== null) {
+      handleMissionComplete(successDialogTaskId);
+      setShowSuccessDialog(false);
+      setSuccessDialogTaskId(null);
     }
   };
 
@@ -117,16 +135,13 @@ const MissionDetail: React.FC = () => {
     completeMission(mission.id, missionTaskId);
   };
 
-  const handleStartMissionComplete = () => {
-    // 시작 미션 완료 처리 - 별 하나 획득
-    if (id === 'start' && !mission.missions[0].completed) {
-      completeMission(0, 1);
-    }
-  };
 
   const completedCount = mission.missions.filter((task) => task.completed).length;
   const totalCount = mission.missions.length;
-  const allMissionsCompleted = completedCount === totalCount && totalCount > 0;
+  // 시작 미션의 경우 startMissionCompleted 상태로 확인
+  const allMissionsCompleted = id === 'start' 
+    ? gameState.startMissionCompleted 
+    : completedCount === totalCount && totalCount > 0;
 
   return (
     <div className="mission-detail-page">
@@ -215,94 +230,103 @@ const MissionDetail: React.FC = () => {
               {/* 서브미션이 있는 경우 */}
               {task.subMissions && task.subMissions.length > 0 && (
                 <div className="sub-missions">
-                  {task.subMissions.map((subMission: SubMission) => (
-                    <div
-                      key={subMission.id}
-                      className={`sub-mission ${subMission.completed ? 'completed' : ''}`}
-                    >
-                      <div className="sub-mission-header">
-                        <span className="sub-mission-label">서브미션 {subMission.id}</span>
-                        {subMission.completed && <FaCheckCircle className="check-icon" />}
-                      </div>
-                      <p className="sub-mission-description">{subMission.description}</p>
-                      {!subMission.completed && (
-                        <div className="sub-mission-actions">
-                          {subMission.type === 'input' && (
-                            <div className="input-task">
-                              <input
-                                type="text"
-                                placeholder="팀명을 입력하세요"
-                                value={teamName}
-                                onChange={(e) => setTeamName(e.target.value)}
-                                className="team-name-input"
-                              />
-                              <button
-                                onClick={handleTeamNameSubmit}
-                                className="submit-button"
-                                disabled={!teamName.trim()}
-                              >
-                                완료
-                              </button>
-                            </div>
-                          )}
-                          {subMission.type === 'upload' && (
-                            <div className="upload-task">
-                              <input
-                                ref={imageInputRef}
-                                type="file"
-                                accept="image/*"
-                                onChange={handleImageUpload}
-                                className="file-input-hidden"
-                                id={`submission-image-${subMission.id}`}
-                              />
-                              <label htmlFor={`submission-image-${subMission.id}`} className="file-upload-button">
-                                <FaImage />
-                                <span>{selectedFileName || '팀 그림 선택하기'}</span>
-                              </label>
-                              {selectedFileName && (
-                                <motion.div
-                                  className="file-name-display"
-                                  initial={{ opacity: 0, y: -10 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                >
-                                  ✓ {selectedFileName}
-                                </motion.div>
-                              )}
-                              <p className="upload-hint">팀 그림을 업로드하세요</p>
-                            </div>
-                          )}
-                          {subMission.type === 'game' && (
-                            <div className="game-task">
-                              <button
-                                onClick={() => {
-                                  const giftType = subMission.data?.giftType || 'gold';
-                                  navigate(`/game/${mission.id}/${task.id}/${subMission.id}/${giftType}`);
-                                }}
-                                className="game-button"
-                              >
-                                게임 시작
-                              </button>
-                            </div>
-                          )}
+                  {task.subMissions.map((subMission: SubMission, subIndex: number) => {
+                    const isLastGift = subIndex === task.subMissions!.length - 1;
+                    return (
+                      <div
+                        key={subMission.id}
+                        className={`sub-mission ${subMission.completed ? 'completed' : ''}`}
+                      >
+                        <div className="sub-mission-header">
+                          <span className="sub-mission-label">{subMission.description}</span>
+                          {subMission.completed && <FaCheckCircle className="check-icon" />}
                         </div>
-                      )}
-                    </div>
-                  ))}
+                        {!subMission.completed && (
+                          <div className="sub-mission-actions">
+                            {subMission.type === 'input' && (
+                              <div className="input-task">
+                                <input
+                                  type="text"
+                                  placeholder="팀명을 입력하세요"
+                                  value={teamName}
+                                  onChange={(e) => setTeamName(e.target.value)}
+                                  className="team-name-input"
+                                />
+                                <button
+                                  onClick={handleTeamNameSubmit}
+                                  className="submit-button"
+                                  disabled={!teamName.trim()}
+                                >
+                                  완료
+                                </button>
+                              </div>
+                            )}
+                            {subMission.type === 'upload' && (
+                              <div className="upload-task">
+                                <input
+                                  ref={imageInputRef}
+                                  type="file"
+                                  accept="image/*"
+                                  onChange={handleImageUpload}
+                                  className="file-input-hidden"
+                                  id={`submission-image-${subMission.id}`}
+                                />
+                                <label htmlFor={`submission-image-${subMission.id}`} className="file-upload-button">
+                                  <FaImage />
+                                  <span>{selectedFileName || '팀 그림 선택하기'}</span>
+                                </label>
+                                {selectedFileName && (
+                                  <motion.div
+                                    className="file-name-display"
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                  >
+                                    ✓ {selectedFileName}
+                                  </motion.div>
+                                )}
+                                <p className="upload-hint">팀 그림을 업로드하세요</p>
+                              </div>
+                            )}
+                            {subMission.type === 'game' && (
+                              <div className="game-task">
+                                <button
+                                  onClick={() => {
+                                    setCardBoardTaskId(task.id);
+                                    setCardBoardSubMissionId(subMission.id);
+                                    setShowCardBoard(true);
+                                  }}
+                                  className="game-button"
+                                >
+                                  정답 입력
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
               
               {!task.completed && !task.subMissions && (
                 <div className="task-actions">
-                  {task.type === 'button' && id === 'start' && (
-                    <div className="start-mission-button-container">
-                      <motion.button
-                        onClick={handleStartMissionComplete}
-                        className="start-mission-complete-button"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                  {task.type === 'input' && id === 'start' && (
+                    <div className="input-task">
+                      <input
+                        type="text"
+                        placeholder="팀명을 입력하세요"
+                        value={teamName}
+                        onChange={(e) => setTeamName(e.target.value)}
+                        className="team-name-input"
+                      />
+                      <button
+                        onClick={handleTeamNameSubmit}
+                        className="submit-button"
+                        disabled={!teamName.trim()}
                       >
-                        선물 제출 완료!
-                      </motion.button>
+                        완료
+                      </button>
                     </div>
                   )}
                   
@@ -377,25 +401,17 @@ const MissionDetail: React.FC = () => {
                         <FaCamera />
                         <span>QR 코드 촬영</span>
                       </button>
-                      <p className="qr-hint">스태프가 제공한 QR 코드를 촬영하세요</p>
+                      <p className="qr-hint">QR 코드를 촬영하세요</p>
                     </div>
                   )}
                   
                   {task.type === 'password' && (
                     <div className="password-task">
-                      <input
-                        type="text"
-                        placeholder="4자리 암호를 입력하세요"
-                        maxLength={4}
-                        className="password-input"
-                        onKeyPress={(e) => {
-                          if (e.key === 'Enter') {
-                            const value = (e.target as HTMLInputElement).value;
-                            // 실제로는 정답 확인 로직 필요
-                            if (value.length === 4) {
-                              handleMissionComplete(task.id);
-                            }
-                          }
+                      <KeypadInput
+                        maxLength={task.data?.answer?.length || 4}
+                        correctAnswer={task.data?.answer}
+                        onSubmit={(value) => {
+                          handleMissionComplete(task.id);
                         }}
                       />
                     </div>
@@ -480,6 +496,66 @@ const MissionDetail: React.FC = () => {
           expectedUrl={`/qr/${mission.id}/${currentTaskId}`}
         />
       )}
+
+      {showCardBoard && cardBoardTaskId !== null && cardBoardSubMissionId !== null && mission && (() => {
+        const task = mission.missions.find(t => t.id === cardBoardTaskId);
+        const subMission = task?.subMissions?.find(s => s.id === cardBoardSubMissionId);
+        const allSubMissions = task?.subMissions || [];
+        const isLastGift = subMission?.id === allSubMissions[allSubMissions.length - 1]?.id;
+        
+        return (
+          <CardBoard
+            onClose={() => {
+              setShowCardBoard(false);
+              setCardBoardTaskId(null);
+              setCardBoardSubMissionId(null);
+            }}
+            onAnswerSubmit={(isCorrect: boolean, isLast: boolean) => {
+              if (isCorrect && cardBoardTaskId !== null && cardBoardSubMissionId !== null) {
+                completeSubMission(mission.id, cardBoardTaskId, cardBoardSubMissionId);
+                setShowCardBoard(false);
+                setCardBoardTaskId(null);
+                setCardBoardSubMissionId(null);
+              }
+            }}
+            correctAnswer={subMission?.data?.answer || 0}
+            giftName={subMission?.description || ''}
+            isLastGift={isLastGift || false}
+          />
+        );
+      })()}
+
+      <AnimatePresence>
+        {showSuccessDialog && (
+          <motion.div
+            className="mission-success-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowSuccessDialog(false)}
+          >
+            <motion.div
+              className="mission-success-dialog"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="success-icon">⭐</div>
+              <h3 className="success-title">정답입니다!</h3>
+              <p className="success-message">별 획득 성공!</p>
+              <motion.button
+                className="success-confirm-button"
+                onClick={handleSuccessDialogConfirm}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                다음 미션하러 가기
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

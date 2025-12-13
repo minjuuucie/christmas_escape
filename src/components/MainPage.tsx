@@ -1,24 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaStar, FaQuestionCircle } from 'react-icons/fa';
+import { FaStar } from 'react-icons/fa';
 import { useGame } from '../context/GameContext';
 import SnowFlakes from './SnowFlakes';
 import { SparkleBackground } from './Sparkle';
 
 const MainPage: React.FC = () => {
   const navigate = useNavigate();
-  const { gameState, openStartMission, getElapsedTime, formatTime } = useGame();
-  const [currentTime, setCurrentTime] = useState(0);
-
-  useEffect(() => {
-    if (gameState.startTime) {
-      const interval = setInterval(() => {
-        setCurrentTime(getElapsedTime());
-      }, 1000);
-      return () => clearInterval(interval);
-    }
-  }, [gameState.startTime, getElapsedTime]);
+  const { gameState, openStartMission } = useGame();
 
   const handleStartMissionClick = () => {
     openStartMission();
@@ -29,10 +19,6 @@ const MainPage: React.FC = () => {
     navigate(`/mission/${roomId}`);
   };
 
-  const handleInquiryClick = () => {
-    // 카카오톡 채널 링크를 여기에 입력하세요
-    window.open('https://pf.kakao.com/_your-channel-id', '_blank');
-  };
 
   const completedStars = gameState.missions.reduce(
     (total, mission) =>
@@ -67,13 +53,6 @@ const MainPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          {gameState.startTime && (
-            <div className="timer">
-              <span className="timer-label">게임 진행 시간</span>
-              <span className="timer-value">{formatTime(currentTime)}</span>
-            </div>
-          )}
-
           <div className="stars-count">
             <FaStar className="star-icon" />
             <span>{completedStars}/{totalStars}</span>
@@ -81,7 +60,7 @@ const MainPage: React.FC = () => {
         </motion.div>
 
         <motion.div
-          className="start-mission-card"
+          className={`start-mission-card ${gameState.startMissionCompleted ? 'active' : ''}`}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
@@ -149,18 +128,6 @@ const MainPage: React.FC = () => {
         </motion.div>
       </div>
 
-      <motion.button
-        className="inquiry-button"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        onClick={handleInquiryClick}
-      >
-        <FaQuestionCircle />
-        <span>문의하기</span>
-      </motion.button>
     </div>
   );
 };

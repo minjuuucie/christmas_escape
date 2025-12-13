@@ -1,0 +1,253 @@
+.keypad-input-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.keypad-display {
+  background: rgba(26, 31, 58, 0.9);
+  border: 3px solid #ffd700;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keypad-display-value {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.keypad-digit {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  min-width: 30px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.keypad-digit.empty {
+  color: #4a5568;
+  opacity: 0.5;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.keypad-button {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 2px solid #ffd700;
+  border-radius: 10px;
+  color: #ffd700;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+  width: 100%;
+}
+
+.keypad-button:hover {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.keypad-button.clear-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.keypad-button.clear-button:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+}
+
+.keypad-button.delete-button {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #f59e0b;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.keypad-button.delete-button:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.keypad-submit-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.keypad-submit-button:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.keypad-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .keypad-input-container {
+    max-width: 100%;
+  }
+
+  .keypad-display {
+    padding: 12px;
+    min-height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .keypad-display-value {
+    gap: 8px;
+  }
+
+  .keypad-digit {
+    font-size: 1.2rem;
+    min-width: 25px;
+  }
+
+  .keypad-grid {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .keypad-button {
+    font-size: 0.9rem;
+    height: 22px;
+    border-width: 1.5px;
+  }
+
+  .keypad-submit-button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+.keypad-success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.keypad-success-dialog {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+}
+
+.success-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+.success-title {
+  font-size: 1.8rem;
+  color: #ffd700;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.success-message {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.success-confirm-button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.success-confirm-button:hover {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1) rotate(0deg);
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: scale(1.2) rotate(10deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .keypad-success-dialog {
+    padding: 25px;
+  }
+
+  .success-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+  }
+
+  .success-title {
+    font-size: 1.5rem;
+  }
+
+  .success-message {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .success-confirm-button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+

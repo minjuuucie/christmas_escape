@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle } from 'react-icons/fa';
 import { useGame } from '../context/GameContext';
 import SnowFlakes from './SnowFlakes';
@@ -10,6 +10,7 @@ const QRMission: React.FC = () => {
   const navigate = useNavigate();
   const { completeMission, gameState } = useGame();
   const [completed, setCompleted] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
 
   useEffect(() => {
     if (roomId && taskId) {
@@ -24,11 +25,7 @@ const QRMission: React.FC = () => {
           // 미션 완료 처리
           completeMission(roomIdNum, taskIdNum);
           setCompleted(true);
-          
-          // 2초 후 미션 상세 페이지로 리다이렉트
-          setTimeout(() => {
-            navigate(`/mission/${roomId}`);
-          }, 2000);
+          setShowSuccessDialog(true);
         } else if (task && task.completed) {
           // 이미 완료된 경우 바로 리다이렉트
           navigate(`/mission/${roomId}`);
@@ -37,6 +34,13 @@ const QRMission: React.FC = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId, taskId]);
+
+  const handleSuccessDialogConfirm = () => {
+    setShowSuccessDialog(false);
+    if (roomId) {
+      navigate(`/mission/${roomId}`);
+    }
+  };
 
   return (
     <div className="qr-mission-page">
@@ -79,6 +83,37 @@ const QRMission: React.FC = () => {
           </motion.div>
         )}
       </div>
+
+      <AnimatePresence>
+        {showSuccessDialog && (
+          <motion.div
+            className="mission-success-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowSuccessDialog(false)}
+          >
+            <motion.div
+              className="mission-success-dialog"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="success-icon">⭐</div>
+              <h3 className="success-title">별 획득 성공!</h3>
+              <motion.button
+                className="success-confirm-button"
+                onClick={handleSuccessDialogConfirm}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                다음 미션하러 가기
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -1,27 +1,17 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaArrowLeft, FaCopy } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa';
 import { useGame } from '../context/GameContext';
 import SnowFlakes from './SnowFlakes';
 
 const MissionCompleteCard: React.FC = () => {
   const navigate = useNavigate();
-  const { gameState, getElapsedTime, formatTime } = useGame();
+  const { gameState } = useGame();
 
   const handleBack = () => {
     navigate('/');
   };
-
-  const handleCopyCode = () => {
-    const code = '123456'; // 실제로는 동적으로 생성된 코드
-    navigator.clipboard.writeText(code);
-    alert('입장코드가 복사되었습니다!');
-  };
-
-  const totalTime = gameState.endTime && gameState.startTime
-    ? formatTime(getElapsedTime())
-    : '00:00:00';
 
   return (
     <div className="complete-card-page">
@@ -57,6 +47,7 @@ const MissionCompleteCard: React.FC = () => {
           >
             🎉
           </motion.div>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '10px', color: '#ffd700' }}>초대장</h2>
           <h1>예수님의 생일파티로 입장하세요</h1>
         </div>
 
@@ -68,17 +59,7 @@ const MissionCompleteCard: React.FC = () => {
 
           <div className="info-item">
             <span className="info-label">🔑 입장코드</span>
-            <div className="code-container">
-              <span className="info-value code">123456</span>
-              <button className="copy-button" onClick={handleCopyCode}>
-                <FaCopy />
-              </button>
-            </div>
-          </div>
-
-          <div className="info-item">
-            <span className="info-label">⏱️ 소요시간</span>
-            <span className="info-value">{totalTime}</span>
+            <span className="info-value code">Merry christmas</span>
           </div>
 
           <div className="stars-summary">
@@ -103,7 +84,8 @@ const MissionCompleteCard: React.FC = () => {
             repeat: Infinity,
           }}
         >
-          <p>축하합니다! 모든 미션을 완료하셨습니다!</p>
+          <p>축하합니다! 모든 미션을 완료하고 초대장을 받았습니다.</p>
+          <p>입장 시 이 초대장을 보여주세요 :)</p>
         </motion.div>
       </motion.div>
     </div>
