@@ -133,7 +133,7 @@ export const missionsData: Mission[] = [
         description: '천국은 마치 밭에 숨겨진 보화',
         type: 'password',
         completed: false,
-        data: { answer: '0191' },
+        data: { answer: '9101' },
       },
     ],
   },
