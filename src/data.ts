@@ -83,6 +83,28 @@ export const missionsData: Mission[] = [
   },
   {
     id: 3,
+    roomName: '기록의 방',
+    location: '',
+    verse: '또 그리스도의 이름으로 회개와 죄 사함을 받게 하는 것이 예루살렘으로부터 시작하여 모든 족속에게 전파될 것이 기록되었으니 너희는 이 모든 일의 증인이라',
+    verseReference: '누가복음 24:47-48',
+    missions: [
+      {
+        id: 1,
+        description: '최후의 만찬 자리 찾기 (자물쇠와 정답이 같습니다)',
+        type: 'password',
+        completed: false,
+        data: { answer: '146' },
+      },
+      {
+        id: 2,
+        description: '예수님 생일 축하 장식 만들기',
+        type: 'qr',
+        completed: false,
+      },
+    ],
+  },
+  {
+    id: 4,
     roomName: '교훈의 방',
     location: '기도실',
     verse: '내 안에 거하라 나도 너희 안에 거하리라 가지가 포도나무에 붙어 있지 아니하면 스스로 열매를 맺을 수 없음 같이 너희도 내 안에 있지 아니하면 그러하리라',
@@ -109,7 +131,7 @@ export const missionsData: Mission[] = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     roomName: '부활의 방',
     location: '교육관',
     verse: '그가 여기 계시지 않고 살아나셨느니라',

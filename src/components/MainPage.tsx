@@ -8,7 +8,7 @@ import { SparkleBackground } from './Sparkle';
 
 const MainPage: React.FC = () => {
   const navigate = useNavigate();
-  const { gameState, openStartMission } = useGame();
+  const { gameState, openStartMission, resetGame } = useGame();
 
   const handleStartMissionClick = () => {
     openStartMission();
@@ -31,10 +31,24 @@ const MainPage: React.FC = () => {
     0
   ) + 1; // 시작 미션 별 1개 포함
 
+  const handleReset = () => {
+    if (window.confirm('모든 미션과 별을 초기화하시겠습니까?')) {
+      resetGame();
+    }
+  };
+
   return (
     <div className="main-page">
       <SnowFlakes />
       <SparkleBackground />
+      
+      <button 
+        className="reset-button"
+        onClick={handleReset}
+        title="모든 미션 초기화"
+      >
+        초기화
+      </button>
       
       <div className="main-content">
         <motion.div
@@ -103,6 +117,81 @@ const MainPage: React.FC = () => {
               </motion.div>
             );
           })}
+          {/* 트리와 선물 일러스트 */}
+          <motion.div
+            className="christmas-illustration"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 1.1 }}
+          >
+            <motion.div
+              className="christmas-tree"
+              animate={{
+                rotate: [0, 2, -2, 2, -2, 0],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                repeatDelay: 1,
+              }}
+            >
+              🎄
+            </motion.div>
+            <div className="gifts-container">
+              <motion.div
+                className="gift gift-1"
+                animate={{
+                  y: [0, -5, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: 0,
+                }}
+              >
+                🎁
+              </motion.div>
+              <motion.div
+                className="gift gift-2"
+                animate={{
+                  y: [0, -5, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: 0.5,
+                }}
+              >
+                🎁
+              </motion.div>
+              <motion.div
+                className="gift gift-3"
+                animate={{
+                  y: [0, -5, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: 1,
+                }}
+              >
+                🎁
+              </motion.div>
+            </div>
+            <motion.div
+              className="star-decoration"
+              animate={{
+                rotate: [0, 360],
+                scale: [1, 1.2, 1],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+              }}
+            >
+              ⭐
+            </motion.div>
+          </motion.div>
         </div>
 
         <motion.div

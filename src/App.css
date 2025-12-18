@@ -12,6 +12,29 @@
   overflow-x: hidden;
 }
 
+.reset-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  opacity: 0.2;
+}
+
+.reset-button:hover {
+  opacity: 0.5;
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
 .main-content {
   max-width: 1200px;
   margin: 0 auto;
@@ -322,6 +345,47 @@
   margin-top: 10px;
   color: #ffd700;
   font-weight: bold;
+}
+
+.christmas-illustration {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2a2f4a 100%);
+  border: 2px solid #4a5568;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.christmas-tree {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+}
+
+.gifts-container {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gift {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+.star-decoration {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
 }
 
 .complete-card-trigger {
@@ -1749,6 +1813,30 @@
     margin-top: 8px;
   }
 
+  .christmas-illustration {
+    padding: 15px;
+    min-height: 150px;
+  }
+
+  .christmas-tree {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  .gifts-container {
+    gap: 10px;
+  }
+
+  .gift {
+    font-size: 1.5rem;
+  }
+
+  .star-decoration {
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+  }
+
   .complete-card-trigger {
     padding: 20px;
     margin-top: 20px;
@@ -2121,5 +2209,12 @@
   .mission-success-dialog .success-confirm-button {
     padding: 12px;
     font-size: 1rem;
+  }
+
+  .reset-button {
+    top: 10px;
+    right: 10px;
+    padding: 3px 6px;
+    font-size: 0.6rem;
   }
 }

@@ -12,6 +12,7 @@ interface GameContextType {
   setTeamImage: (image: string | null) => void;
   getElapsedTime: () => number;
   formatTime: (seconds: number) => string;
+  resetGame: () => void;
 }
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -211,6 +212,22 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const resetGame = () => {
+    const resetState: GameState = {
+      startTime: null,
+      endTime: null,
+      stars: 0,
+      missions: missionsData,
+      startMissionOpened: false,
+      startMissionCompleted: false,
+      allMissionsCompleted: false,
+      teamName: '',
+      teamImage: null,
+    };
+    setGameState(resetState);
+    localStorage.setItem('gameState', JSON.stringify(resetState));
+  };
+
   return (
     <GameContext.Provider
       value={{
@@ -223,6 +240,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setTeamImage,
         getElapsedTime,
         formatTime,
+        resetGame,
       }}
     >
       {children}
