@@ -13,6 +13,18 @@ const MissionCompleteCard: React.FC = () => {
     navigate('/');
   };
 
+  // 실제 완료된 별 개수 계산 (MainPage와 동일한 방식)
+  const completedStars = gameState.missions.reduce(
+    (total, mission) =>
+      total + mission.missions.filter((task) => task.completed).length,
+    0
+  ) + (gameState.startMissionCompleted ? 1 : 0);
+
+  const totalStars = gameState.missions.reduce(
+    (total, mission) => total + mission.missions.length,
+    0
+  ) + 1; // 시작 미션 별 1개 포함
+
   return (
     <div className="complete-card-page">
       <SnowFlakes />
@@ -65,7 +77,7 @@ const MissionCompleteCard: React.FC = () => {
           <div className="stars-summary">
             <span className="stars-label">획득한 별</span>
             <span className="stars-value">
-              ⭐ {gameState.stars}/{gameState.missions.reduce((total, m) => total + m.missions.length, 0) + 1}
+              ⭐ {completedStars}/{totalStars}
             </span>
           </div>
         </div>

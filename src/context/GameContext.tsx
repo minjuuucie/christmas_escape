@@ -140,7 +140,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       const newStars = updatedMissions.reduce((total, mission) => {
         return total + mission.missions.filter(task => task.completed).length;
-      }, 0);
+      }, 0) + (prev.startMissionCompleted ? 1 : 0);
 
       return {
         ...prev,
@@ -181,7 +181,7 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       const newStars = updatedMissions.reduce((total, mission) => {
         return total + mission.missions.filter(task => task.completed).length;
-      }, 0);
+      }, 0) + (prev.startMissionCompleted ? 1 : 0);
 
       return {
         ...prev,

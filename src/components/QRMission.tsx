@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheckCircle } from 'react-icons/fa';
@@ -11,8 +11,12 @@ const QRMission: React.FC = () => {
   const { completeMission, gameState } = useGame();
   const [completed, setCompleted] = useState(false);
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  const hasProcessed = useRef(false);
 
   useEffect(() => {
+    // 이미 처리했으면 다시 실행하지 않음
+    if (hasProcessed.current) return;
+
     if (roomId && taskId) {
       const roomIdNum = parseInt(roomId);
       const taskIdNum = parseInt(taskId);
@@ -22,18 +26,20 @@ const QRMission: React.FC = () => {
       if (mission) {
         const task = mission.missions.find((t) => t.id === taskIdNum);
         if (task && !task.completed) {
+          // 한 번만 처리하도록 표시
+          hasProcessed.current = true;
           // 미션 완료 처리
           completeMission(roomIdNum, taskIdNum);
           setCompleted(true);
           setShowSuccessDialog(true);
         } else if (task && task.completed) {
           // 이미 완료된 경우 바로 리다이렉트
+          hasProcessed.current = true;
           navigate(`/mission/${roomId}`);
         }
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId, taskId]);
+  }, [roomId, taskId, gameState.missions, completeMission, navigate]);
 
   const handleSuccessDialogConfirm = () => {
     setShowSuccessDialog(false);
